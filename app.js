@@ -4,8 +4,6 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var expressSession = require('express-session');
-const expressSession = require('express-session');
-
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -22,18 +20,11 @@ app.use(expressSession({
   saveUninitialized: false,
   secret: "heyheyehhdd"
 }));
-
-app.use(expressSession({
-  resave: false,
-  saveUninitialized: false,
-  secret: "heyheyehhdd"
-}));
-
 app.use(passport.initialize());
 app.use(passport.session());
 passport.serializeUser(usersRouter.serializeUser());
 passport.deserializeUser(usersRouter.deserializeUser());
- 
+
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
